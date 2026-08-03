@@ -841,21 +841,6 @@
 }
 
 /* Responsive adjustments */
-@media (max-width: 768px) {
-  .cta-section {
-    padding: 5rem 0;
-  }
-
-  .cta-container::before {
-    inset: -1rem;
-    border-radius: 16px;
-  }
-
-  .cta-button {
-    padding: 1.125rem 2rem;
-    font-size: 1.125rem;
-  }
-}
 
 /* ===== FOOTER ===== */
 .landing-footer {

@@ -192,6 +192,9 @@ body {
   overscroll-behavior-y: contain;
   /* Improve tap responsiveness on mobile */
   touch-action: manipulation;
+
+    min-width: 1024px;
+    overflow-x: auto;
 }
 
 /* ===== SKIP LINK (Accessibility) ===== */
@@ -439,11 +442,6 @@ body {
   display: block;
 }
 
-@media (max-width: 767px) {
-  .control-label:not(.mobile-visible) {
-    display: none;
-  }
-}
 
 /* ===== CUSTOM SCROLLBAR ===== */
 ::-webkit-scrollbar {
@@ -521,207 +519,6 @@ body {
 }
 
 /* Mobile: Compact header with only essential controls */
-@media (max-width: 767px) {
-  .header-content {
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    gap: var(--spacing-sm);
-    padding: var(--spacing-sm) var(--spacing-md);
-    min-height: 60px;
-  }
-
-  /* Hide non-essential controls on mobile - they're in hamburger menu */
-  .recording-controls-group,
-  .action-buttons-group,
-  .control-group:has(#patternSelect),
-  .visualizer-container {
-    display: none !important;
-  }
-
-  /* Mobile menu button - first position */
-  .mobile-menu-btn {
-    order: 1;
-    flex-shrink: 0;
-  }
-
-  /* Logo section - second position */
-  .logo-section {
-    order: 2;
-    flex: 0 0 auto;
-    justify-content: flex-start;
-    text-align: left;
-    margin-right: auto;
-  }
-
-  .logo-section img {
-    height: 32px;
-    margin-right: 0;
-  }
-
-  .logo-section h1 {
-    display: none; /* Hide title text on all mobile screens */
-  }
-
-  /* Playback controls - right position */
-  .playback-controls-group {
-    order: 3;
-    flex-wrap: nowrap;
-    justify-content: flex-end;
-    padding: 0;
-    gap: var(--spacing-xs);
-    background: transparent;
-    flex-shrink: 0;
-  }
-
-  /* Transport buttons - compact */
-  .btn-transport {
-    min-height: 44px;
-    min-width: 44px;
-    padding: 10px;
-    font-size: 16px;
-  }
-
-  /* BPM control - compact */
-  .control-group {
-    flex-direction: column;
-    align-items: center;
-    gap: 2px;
-    min-width: 70px;
-  }
-
-  .control-label {
-    font-size: 9px;
-    min-width: auto;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-  }
-
-  .control-input {
-    font-size: 18px;
-    padding: 6px 8px;
-    width: 60px !important;
-    text-align: center;
-    font-weight: 700;
-    border-radius: 6px;
-  }
-
-  /* Hide swing and master volume on mobile header */
-  .control-group:has(#swingInput),
-  .control-group:has(#masterVol) {
-    display: none !important;
-  }
-
-  /* Track controls optimization for mobile */
-  .track-header-item {
-    min-height: 140px;
-    padding: var(--spacing-sm);
-  }
-
-  /* Track name and controls */
-  .track-name {
-    font-size: 14px;
-    font-weight: 600;
-  }
-
-  /* Mute/Solo buttons - larger touch targets */
-  .track-header-item button {
-    min-width: 36px;
-    min-height: 36px;
-    font-size: 12px;
-    padding: 8px;
-  }
-
-  /* Volume and effect sliders - easier to use on mobile */
-  input[type="range"] {
-    min-height: 36px;
-    cursor: pointer;
-  }
-
-  /* Grid cells - larger for touch */
-  .grid-cell {
-    min-width: 40px;
-    min-height: 40px;
-  }
-
-  /* Footer effects - stack vertically */
-  .footer-content {
-    flex-direction: column;
-    gap: var(--spacing-md);
-    padding: var(--spacing-md);
-  }
-
-  .effect-panel {
-    width: 100%;
-    max-width: none;
-  }
-
-  /* Shortcuts overlay - hidden on mobile (available in hamburger menu) */
-  .shortcuts-overlay {
-    display: none !important;
-  }
-
-  /* Theme menu - full width on mobile */
-  .theme-menu {
-    left: 0;
-    right: 0;
-    width: calc(100% - 20px);
-    margin: 0 10px;
-  }
-
-  /* Modal dialogs - full screen on mobile */
-  #shortcutsModal > div,
-  #pianoRollModal > div {
-    width: 95vw;
-    max-width: 95vw;
-    height: 90vh;
-    max-height: 90vh;
-    margin: 5vh auto;
-  }
-
-  /* Piano roll modal - full screen on mobile */
-  #pianoRollModal {
-    padding: 0;
-  }
-
-  #pianoRollModal .h-12 {
-    height: 48px; /* Larger header for easier touch */
-  }
-
-  #pianoRollModal #pianoKeys {
-    width: 45px; /* Narrower keys on mobile */
-    font-size: 9px;
-  }
-
-  #pianoRollModal .piano-grid-cell {
-    min-height: 36px; /* Larger touch targets for better mobile UX */
-    min-width: 44px; /* WCAG 2.5.5 minimum touch target */
-  }
-
-  #pianoRollModal .piano-header-cell {
-    min-width: 44px;
-    font-size: 11px;
-  }
-
-  /* Piano roll - optimize for mobile */
-  .piano-roll-container {
-    flex-direction: column;
-  }
-
-  .piano-keys {
-    width: 100%;
-    height: 60px;
-    flex-direction: row;
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-  }
-
-  .note-grid {
-    width: 100%;
-    height: calc(100% - 60px);
-  }
-}
 
 /* Tablet: 2 rows */
 @media (min-width: 768px) and (max-width: 1279px) {
@@ -1065,30 +862,6 @@ body {
 }
 
 /* Mobile: Horizontal scroll for track headers */
-@media (max-width: 767px) {
-  .track-headers-panel {
-    max-height: 280px;
-    padding: var(--spacing-sm) var(--spacing-xs);
-  }
-
-  .track-headers-panel::-webkit-scrollbar {
-    height: 6px;
-  }
-
-  .track-headers-panel::-webkit-scrollbar-track {
-    background: rgba(0, 0, 0, 0.2);
-    border-radius: 3px;
-  }
-
-  .track-headers-panel::-webkit-scrollbar-thumb {
-    background: rgba(255, 255, 255, 0.3);
-    border-radius: 3px;
-  }
-
-  .track-headers-panel::-webkit-scrollbar-thumb:hover {
-    background: rgba(255, 255, 255, 0.5);
-  }
-}
 
 @media (min-width: 768px) {
   .track-headers-panel {
@@ -1117,31 +890,6 @@ body {
 }
 
 /* Mobile: Hide desktop sequencer grid */
-@media (max-width: 767px) {
-  .sequencer-panel {
-    /* Hide desktop sequencer on mobile - use integrated track layout instead */
-    display: none !important;
-  }
-
-  .sequencer-panel::-webkit-scrollbar {
-    width: 8px;
-    height: 8px;
-  }
-
-  .sequencer-panel::-webkit-scrollbar-track {
-    background: rgba(0, 0, 0, 0.2);
-    border-radius: 4px;
-  }
-
-  .sequencer-panel::-webkit-scrollbar-thumb {
-    background: rgba(255, 255, 255, 0.3);
-    border-radius: 4px;
-  }
-
-  .sequencer-panel::-webkit-scrollbar-thumb:hover {
-    background: rgba(255, 255, 255, 0.5);
-  }
-}
 
 .grid-container {
   width: 100%;
@@ -1153,11 +901,6 @@ body {
 }
 
 /* Mobile: Better grid container */
-@media (max-width: 767px) {
-  .grid-container {
-    padding: var(--spacing-xs);
-  }
-}
 
 /* ===== SEQUENCER GRID ===== */
 .step-btn {
@@ -1248,14 +991,6 @@ body {
 }
 
 /* Mobile: Optimize track header cards */
-@media (max-width: 767px) {
-  .track-header-item {
-    min-height: 260px;
-    min-width: 200px;
-    width: 200px;
-    padding: var(--spacing-sm);
-  }
-}
 
 @media (min-width: 768px) {
   .track-header-item {
@@ -1607,43 +1342,6 @@ body {
 }
 
 /* Mobile-specific enhancements for effect sliders */
-@media (max-width: 639px) {
-  .effect-slider::-webkit-slider-thumb {
-    height: 28px;
-    width: 28px;
-    margin-top: -11px;
-  }
-
-  .effect-slider::-webkit-slider-runnable-track {
-    height: 8px;
-    border-radius: 4px;
-  }
-
-  .effect-slider::-moz-range-thumb {
-    height: 28px;
-    width: 28px;
-  }
-
-  .effect-slider::-moz-range-track {
-    height: 8px;
-    border-radius: 4px;
-  }
-
-  .effect-controls {
-    padding: var(--spacing-lg);
-    gap: var(--spacing-lg);
-  }
-
-  .effect-label {
-    font-size: 0.75rem;
-    margin-bottom: var(--spacing-xs);
-  }
-
-  .effect-title {
-    font-size: 0.875rem;
-    margin-bottom: var(--spacing-md);
-  }
-}
 
 .info-section {
   display: flex;
@@ -1674,18 +1372,6 @@ body {
 }
 
 /* Responsive piano grid cell widths - override Tailwind w-16 on mobile */
-@media (max-width: 767px) {
-  #pianoGrid .w-16,
-  #pianoGrid .piano-grid-cell.w-16 {
-    width: 44px !important; /* WCAG 2.5.5 minimum touch target */
-    min-width: 44px !important;
-  }
-
-  .piano-header-cell.w-16 {
-    width: 44px !important;
-    min-width: 44px !important;
-  }
-}
 
 .piano-grid-cell:hover {
   background-color: #2a2a2a;
@@ -2293,199 +1979,9 @@ input[type="range"]:hover::-moz-range-thumb {
 }
 
 /* Extra small mobile devices */
-@media (max-width: 480px) {
-  :root {
-    --header-height: 56px;
-    --spacing-xs: 4px;
-    --spacing-sm: 6px;
-    --spacing-md: 10px;
-    --spacing-lg: 14px;
-  }
-
-  /* Header - more compact */
-  .header-container {
-    padding: var(--spacing-xs) var(--spacing-sm);
-  }
-
-  /* Logo - smaller on very small screens */
-  .logo-section img {
-    height: 28px;
-  }
-
-  .logo-section span {
-    font-size: 16px;
-  }
-
-  /* Buttons - slightly smaller but still touch-friendly */
-  .btn-transport,
-  button {
-    min-height: 40px;
-    min-width: 40px;
-    padding: 10px 12px;
-    font-size: 13px;
-  }
-
-  /* Control inputs */
-  .control-input {
-    font-size: 13px;
-    padding: 6px 10px;
-    width: 50px;
-  }
-
-  /* Hide less critical elements on very small screens */
-  .control-group:has(#swingInput) {
-    display: none !important;
-  }
-
-  /* Track headers - more compact */
-  .track-header-item {
-    min-height: 120px;
-    padding: var(--spacing-xs);
-  }
-
-  /* Grid cells - minimum viable size */
-  .grid-cell {
-    min-width: 36px;
-    min-height: 36px;
-  }
-
-  /* Footer - more compact */
-  .footer-content {
-    padding: var(--spacing-sm);
-    gap: var(--spacing-sm);
-  }
-
-  .effect-panel {
-    padding: var(--spacing-sm);
-  }
-
-  /* Shortcuts overlay - hidden on mobile (available in hamburger menu) */
-  .shortcuts-overlay {
-    display: none !important;
-  }
-
-  /* Mobile track layout improvements */
-  .mobile-track-header {
-    min-width: 140px;
-    max-width: 140px;
-    padding: 6px 8px;
-  }
-
-  .track-name-text {
-    max-width: 65px;
-  }
-
-  .mobile-step-btn {
-    min-width: 2.5rem;
-    width: 2.5rem;
-    height: 2.5rem;
-  }
-}
 
 /* Very small screens (< 360px) - ultra compact mode */
-@media (max-width: 359px) {
-  :root {
-    --header-height: 52px;
-    --spacing-xs: 3px;
-    --spacing-sm: 5px;
-    --spacing-md: 8px;
-    --spacing-lg: 12px;
-  }
 
-  /* Header - ultra compact */
-  .header-container {
-    padding: var(--spacing-xs) var(--spacing-xs);
-  }
-
-  /* Logo - smallest on very tiny screens */
-  .logo-section img {
-    height: 24px;
-  }
-
-  /* Mobile menu button - smaller */
-  .mobile-menu-btn {
-    width: 2.25rem;
-    height: 2.25rem;
-    font-size: 1rem;
-  }
-
-  /* Transport buttons - minimum size */
-  .btn-transport {
-    width: 36px;
-    height: 36px;
-  }
-
-  /* BPM control - compact */
-  .control-group:has(#bpmInput) .control-label {
-    display: none;
-  }
-
-  #bpmInput {
-    width: 48px;
-    font-size: 12px;
-  }
-
-  /* Mobile track layout - ultra compact */
-  .mobile-track-header {
-    min-width: 120px;
-    max-width: 120px;
-    padding: 4px 6px;
-    gap: 4px;
-  }
-
-  .track-name-text {
-    max-width: 50px;
-    font-size: 11px;
-  }
-
-  .mobile-mute-btn,
-  .mobile-solo-btn {
-    width: 1.75rem;
-    height: 1.75rem;
-    font-size: 0.625rem;
-  }
-
-  .mobile-step-btn {
-    min-width: 2.25rem;
-    width: 2.25rem;
-    height: 2.25rem;
-    border-radius: 0.375rem;
-  }
-
-  /* Toast notifications - full width on tiny screens */
-  .toast-container {
-    left: 5px;
-    right: 5px;
-  }
-
-  .toast {
-    padding: 12px 14px;
-    font-size: 13px;
-  }
-
-  /* Footer - ultra compact */
-  .footer-content {
-    padding: var(--spacing-xs);
-    gap: var(--spacing-xs);
-  }
-
-  .effect-panel {
-    padding: var(--spacing-xs);
-  }
-
-  .effect-label {
-    font-size: 10px;
-  }
-}
-
-@media (max-width: 640px) {
-  .toast-container {
-    top: 70px;
-    right: 10px;
-    left: 10px;
-    max-width: none;
-  }
-}
 
 .toast {
   background: rgba(31, 41, 55, 0.95);
@@ -2738,11 +2234,6 @@ input[type="range"]:hover::-moz-range-thumb {
   }
 }
 
-@media (max-width: 768px) {
-  .shortcuts-overlay {
-    display: none !important;
-  }
-}
 
 /* ===== TOUCH IMPROVEMENTS ===== */
 @media (hover: none) and (pointer: coarse) {
@@ -2918,208 +2409,3 @@ input[type="range"]:hover::-moz-range-thumb {
 }
 
 /* ===== MOBILE INTEGRATED TRACK LAYOUT ===== */
-@media (max-width: 767px) {
-  /* Track headers panel - vertical scroll */
-  #trackHeaders {
-    display: flex;
-    flex-direction: column;
-    gap: 0;
-    overflow-y: auto;
-    max-height: calc(100vh - 200px);
-  }
-
-  /* Mobile track row - horizontal layout */
-  .mobile-track-row {
-    display: flex;
-    align-items: center;
-    min-height: 60px;
-    background: var(--bg-panel);
-    border-bottom: 1px solid var(--border-color);
-    border-left: 4px solid;
-    position: relative;
-  }
-
-  /* Track header section (left side) */
-  .mobile-track-header {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    padding: 8px 10px;
-    min-width: 160px;
-    max-width: 160px;
-    flex-shrink: 0;
-    background: rgba(0, 0, 0, 0.2);
-  }
-
-  .mobile-track-name {
-    flex: 1;
-    min-width: 0;
-    cursor: pointer;
-    padding: 4px 6px;
-    border-radius: 4px;
-    transition: background 0.2s ease;
-  }
-
-  .mobile-track-name:hover {
-    background: rgba(255, 255, 255, 0.05);
-  }
-
-  .track-name-text {
-    font-size: 12px;
-    font-weight: 600;
-    color: var(--text-main);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    display: block;
-    max-width: 80px;
-  }
-
-  .mobile-track-controls {
-    display: flex;
-    gap: 4px;
-    flex-shrink: 0;
-  }
-
-  .mobile-mute-btn,
-  .mobile-solo-btn {
-    width: 2rem;
-    height: 2rem;
-    border-radius: 0.375rem;
-    font-size: 0.6875rem;
-    font-weight: 700;
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    background: rgba(255, 255, 255, 0.05);
-    color: var(--text-secondary);
-    cursor: pointer;
-    transition: all 0.2s ease;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  .mobile-mute-btn.active {
-    background: #dc2626;
-    color: white;
-    border-color: #dc2626;
-  }
-
-  .mobile-solo-btn.active {
-    background: #eab308;
-    color: black;
-    border-color: #eab308;
-  }
-
-  /* Sequencer section (right side) */
-  .mobile-sequencer-section {
-    display: flex;
-    gap: 0.25rem;
-    padding: 0.5rem;
-    overflow-x: auto;
-    overflow-y: hidden;
-    flex: 1;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: thin;
-    scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
-  }
-
-  .mobile-sequencer-section::-webkit-scrollbar {
-    height: 4px;
-  }
-
-  .mobile-sequencer-section::-webkit-scrollbar-track {
-    background: transparent;
-  }
-
-  .mobile-sequencer-section::-webkit-scrollbar-thumb {
-    background: rgba(255, 255, 255, 0.2);
-    border-radius: 2px;
-  }
-
-  /* Step buttons */
-  .mobile-step-btn {
-    min-width: 2.75rem;
-    width: 2.75rem;
-    height: 2.75rem;
-    border-radius: 0.5rem;
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    background: rgba(255, 255, 255, 0.05);
-    cursor: pointer;
-    transition: all 0.15s ease;
-    flex-shrink: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 0.625rem;
-    font-weight: 600;
-    color: white;
-    position: relative;
-  }
-
-  .mobile-step-btn:active {
-    transform: scale(0.95);
-  }
-
-  /* Active step button (drum track) */
-  .mobile-step-btn.bg-red-500 {
-    background: #ef4444;
-    border-color: #ef4444;
-    box-shadow: 0 0 8px rgba(239, 68, 68, 0.4);
-  }
-
-  .mobile-step-btn.bg-blue-500 {
-    background: #3b82f6;
-    border-color: #3b82f6;
-    box-shadow: 0 0 8px rgba(59, 130, 246, 0.4);
-  }
-
-  .mobile-step-btn.bg-green-500 {
-    background: #10b981;
-    border-color: #10b981;
-    box-shadow: 0 0 8px rgba(16, 185, 129, 0.4);
-  }
-
-  .mobile-step-btn.bg-yellow-500 {
-    background: #eab308;
-    border-color: #eab308;
-    box-shadow: 0 0 8px rgba(234, 179, 8, 0.4);
-  }
-
-  .mobile-step-btn.bg-purple-500 {
-    background: #a855f7;
-    border-color: #a855f7;
-    box-shadow: 0 0 8px rgba(168, 85, 247, 0.4);
-  }
-
-  .mobile-step-btn.bg-pink-500 {
-    background: #ec4899;
-    border-color: #ec4899;
-    box-shadow: 0 0 8px rgba(236, 72, 153, 0.4);
-  }
-
-  .mobile-step-btn.bg-orange-500 {
-    background: #f97316;
-    border-color: #f97316;
-    box-shadow: 0 0 8px rgba(249, 115, 22, 0.4);
-  }
-
-  .mobile-step-btn.bg-cyan-500 {
-    background: #06b6d4;
-    border-color: #06b6d4;
-    box-shadow: 0 0 8px rgba(6, 182, 212, 0.4);
-  }
-
-  /* Note indicator for synth tracks */
-  .mobile-note-indicator {
-    font-size: 9px;
-    font-weight: 700;
-    color: white;
-    position: relative;
-    z-index: 5;
-  }
-
-  /* Hide desktop track header items on mobile */
-  .track-header-item {
-    display: none !important;
-  }
-}
