@@ -18,6 +18,7 @@ export default defineConfig({
     rollupOptions: {
       input: {
         main: resolve(__dirname, "index.html"),
+        daw: resolve(__dirname, "daw.html"),
       },
       output: {
         manualChunks: {
